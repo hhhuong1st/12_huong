@@ -34,4 +34,24 @@ class CategoryModel {
             ':description' => $data['description']
         ]);
     }
+
+    //cập nhật
+    public function update(int $id, array $data): bool {
+        $sql = "UPDATE categories 
+                SET name=:name, description=:description 
+                WHERE id=:id";
+        $stmt = $this->conn->prepare($sql);
+        return $stmt->execute([
+            ':name' => $data['name'],
+            ':description' => $data['description'],
+            ':id' => $id
+        ]);
+    }
+
+    //xóa
+    public function delete(int $id): bool {
+        $sql = "DELETE FROM categories WHERE id = :id";
+        $stmt = $this->conn->prepare($sql);
+        return $stmt->execute([':id' => $id]);
+    }
 }

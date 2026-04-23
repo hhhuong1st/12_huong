@@ -2,7 +2,7 @@
 class Router {
     public function run(): void {
         // Lấy tham số từ URL
-        $controller = $_GET['controller'] ?? 'user';
+        $controller = $_GET['controller'] ?? 'category';
         $action = $_GET['action'] ?? 'index';
         $id = $_GET['id'] ?? null;
 
@@ -22,6 +22,13 @@ class Router {
             case 'users':
                 $controllerFile = __DIR__ . '/../app/controllers/UserController.php';
                 $controllerName = 'UserController';
+                break;
+
+            case 'shoe':
+            case 'shoes':
+            default:
+                $controllerFile = __DIR__ . '/../app/controllers/ShoeController.php';
+                $controllerName = 'ShoeController';
                 break;
         }
 

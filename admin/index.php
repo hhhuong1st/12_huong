@@ -18,12 +18,6 @@ if (!isset($publicRoutes[$page]) || !in_array($action, $publicRoutes[$page], tru
         header('Location: index.php?page=auth&action=showLogin');
         exit;
     }
-
-    // Role-based access control (RBAC) - Chỉ admin mới được quản lý người dùng
-    if ($page === 'users' && isset($_SESSION['role']) && $_SESSION['role'] !== 'admin') {
-        echo "<h2 style='text-align:center;color:red;margin-top:50px;'>Bạn không có quyền truy cập trang Quản lý Người Dùng!</h2>";
-        exit;
-    }
 }
 
 switch ($page) {

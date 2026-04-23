@@ -13,11 +13,23 @@ class ProductController {
         require_once __DIR__ . '/../views/products_list.php';
     }
 
+    private function isAdmin(): bool {
+        return isset($_SESSION['role']) && $_SESSION['role'] === 'admin';
+    }
+
     public function create(): void {
+        if (!$this->isAdmin()) {
+            header('Location: index.php?page=products');
+            exit;
+        }
         require_once __DIR__ . '/../views/products_add.php';
     }
 
     public function store(): void {
+        if (!$this->isAdmin()) {
+            header('Location: index.php?page=products');
+            exit;
+        }
         require_once __DIR__ . '/../config/database.php';
         require_once __DIR__ . '/../models/ProductModel.php';
 
@@ -48,6 +60,10 @@ class ProductController {
     }
 
     public function edit(): void {
+        if (!$this->isAdmin()) {
+            header('Location: index.php?page=products');
+            exit;
+        }
         require_once __DIR__ . '/../config/database.php';
         require_once __DIR__ . '/../models/ProductModel.php';
 
@@ -72,6 +88,10 @@ class ProductController {
     }
 
     public function update(): void {
+        if (!$this->isAdmin()) {
+            header('Location: index.php?page=products');
+            exit;
+        }
         require_once __DIR__ . '/../config/database.php';
         require_once __DIR__ . '/../models/ProductModel.php';
 
@@ -103,6 +123,10 @@ class ProductController {
     }
 
     public function delete(): void {
+        if (!$this->isAdmin()) {
+            header('Location: index.php?page=products');
+            exit;
+        }
         require_once __DIR__ . '/../config/database.php';
         require_once __DIR__ . '/../models/ProductModel.php';
 

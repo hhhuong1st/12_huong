@@ -26,6 +26,8 @@ class AuthController {
         if ($user && (password_verify($password, $dbPass) || $password === $dbPass)) {
             $_SESSION['user_id'] = $user['id'];
             $_SESSION['username'] = $user['username'];
+            $_SESSION['name'] = $user['name'];
+            $_SESSION['avatar'] = $user['avatar'];
             $_SESSION['role'] = $user['role'];
 
             header('Location: index.php?page=dashboard');

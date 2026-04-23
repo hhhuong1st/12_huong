@@ -7,21 +7,22 @@ class UserModel {
     }
 
     public function getAllUsers(): array {
-        $sql = "SELECT id, name, email, username, role, created_at FROM users ORDER BY id DESC";
+        $sql = "SELECT id, name, email, avatar, username, role, created_at FROM users ORDER BY id DESC";
         $stmt = $this->conn->prepare($sql);
         $stmt->execute();
         return $stmt->fetchAll();
     }
 
-    public function createUser(string $name, string $email, string $username, string $password, string $role): bool {
-        $sql = "INSERT INTO users(name, email, username, PASSWORD, role) VALUES(:name, :email, :username, :password, :role)";
+    public function createUser(string $name, string $email, string $username, string $password, string $role, ?string $avatar = null): bool {
+        $sql = "INSERT INTO users(name, email, username, PASSWORD, role, avatar) VALUES(:name, :email, :username, :password, :role, :avatar)";
         $stmt = $this->conn->prepare($sql);
         return $stmt->execute([
             ':name' => $name,
             ':email' => $email,
             ':username' => $username,
             ':password' => $password,
-            ':role' => $role
+            ':role' => $role,
+            ':avatar' => $avatar
         ]);
     }
 
@@ -30,6 +31,42 @@ class UserModel {
         $stmt = $this->conn->prepare($sql);
         $stmt->execute([':username' => $username]);
         return $stmt->fetch();
+    }
+
+    public function getUserById(int $id): array|false {
+        $sql = "SELECT id, name, email, avatar, username, role FROM users WHERE id = :id LIMIT 1";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->execute([':id' => $id]);
+        return $stmt->fetch();
+    }
+
+    public function updateUser(int $id, string $name, string $email, string $role, ?string $avatar = null): bool {
+        if ($avatar !== null) {
+            $sql = "UPDATE users SET name = :name, email = :email, role = :role, avatar = :avatar WHERE id = :id";
+            $stmt = $this->conn->prepare($sql);
+            return $stmt->execute([
+                ':id' => $id,
+                ':name' => $name,
+                ':email' => $email,
+                ':role' => $role,
+                ':avatar' => $avatar
+            ]);
+        } else {
+            $sql = "UPDATE users SET name = :name, email = :email, role = :role WHERE id = :id";
+            $stmt = $this->conn->prepare($sql);
+            return $stmt->execute([
+                ':id' => $id,
+                ':name' => $name,
+                ':email' => $email,
+                ':role' => $role
+            ]);
+        }
+    }
+
+    public function deleteUser(int $id): bool {
+        $sql = "DELETE FROM users WHERE id = :id";
+        $stmt = $this->conn->prepare($sql);
+        return $stmt->execute([':id' => $id]);
     }
 
     public function countUsers(): int {

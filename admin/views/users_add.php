@@ -6,12 +6,15 @@
     <main class="content">
         <h2>Thêm mới người dùng</h2>
 
-        <form class="form-box" action="index.php?page=users&action=store" method="POST">
+        <form class="form-box" action="index.php?page=users&action=store" method="POST" enctype="multipart/form-data">
             <label for="name">Họ tên</label>
             <input type="text" id="name" name="name" required>
 
             <label for="email">Email</label>
             <input type="email" id="email" name="email" required>
+
+            <label for="avatar">Ảnh đại diện (Avatar)</label>
+            <input type="file" id="avatar" name="avatar" accept="image/*">
 
             <label for="username">Tên đăng nhập (Username)</label>
             <input type="text" id="username" name="username" required>

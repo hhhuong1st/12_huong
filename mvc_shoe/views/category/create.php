@@ -10,7 +10,7 @@
     <form method="post">
         Tên loại: <input name="name" required maxlength="30"><br> <br>
         <br>
-        Mô tả: <input name="description" required maxlength="50"><br><br>s
+        Mô tả: <input name="description" required maxlength="50"><br><br>
         <br>
         <button type="submit">Lưu</button>
         <a href="index.php?controller=category&action=index">Quay lại</a>

@@ -6,7 +6,9 @@
     <main class="content">
         <div class="page-head">
             <h2>Danh sách sản phẩm</h2>
-            <a class="btn" href="index.php?page=products&action=create">+ Thêm mới</a>
+            <?php if (isset($_SESSION['role']) && $_SESSION['role'] === 'admin'): ?>
+                <a class="btn" href="index.php?page=products&action=create">+ Thêm mới</a>
+            <?php endif; ?>
         </div>
 
         <table class="table">
@@ -16,7 +18,9 @@
                     <th>Tên sản phẩm</th>
                     <th>Giá</th>
                     <th>Ngày tạo</th>
-                    <th>Hành động</th>
+                    <?php if (isset($_SESSION['role']) && $_SESSION['role'] === 'admin'): ?>
+                        <th>Hành động</th>
+                    <?php endif; ?>
                 </tr>
             </thead>
             <tbody>
@@ -27,19 +31,21 @@
                             <td><?= htmlspecialchars($product['name']) ?></td>
                             <td><?= number_format((float)$product['price']) ?> VNĐ</td>
                             <td><?= htmlspecialchars($product['created_at']) ?></td>
-                            <td>
-                                <a href="index.php?page=products&action=edit&id=<?= $product['id'] ?>">Sửa</a>
-                                |
-                                <a href="index.php?page=products&action=delete&id=<?= $product['id'] ?>"
-                                   onclick="return confirm('Bạn có chắc muốn xóa sản phẩm này không?');">
-                                    Xóa
-                                </a>
-                            </td>
+                            <?php if (isset($_SESSION['role']) && $_SESSION['role'] === 'admin'): ?>
+                                <td>
+                                    <a href="index.php?page=products&action=edit&id=<?= $product['id'] ?>">Sửa</a>
+                                    |
+                                    <a href="index.php?page=products&action=delete&id=<?= $product['id'] ?>"
+                                       onclick="return confirm('Bạn có chắc muốn xóa sản phẩm này không?');">
+                                        Xóa
+                                    </a>
+                                </td>
+                            <?php endif; ?>
                         </tr>
                     <?php endforeach; ?>
                 <?php else: ?>
                     <tr>
-                        <td colspan="5">Chưa có dữ liệu sản phẩm.</td>
+                        <td colspan="<?= (isset($_SESSION['role']) && $_SESSION['role'] === 'admin') ? 5 : 4 ?>">Chưa có dữ liệu sản phẩm.</td>
                     </tr>
                 <?php endif; ?>
             </tbody>

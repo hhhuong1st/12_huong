@@ -19,7 +19,7 @@
         <td><?= htmlspecialchars($c['description']) ?></td>
         <td>
             <a href="index.php?controller=category&action=edit&id=<?= $c['id'] ?>">Sửa</a> |
-            <a onclick="return confirm('Xóa sinh viên này?')" 
+            <a onclick="return confirm('Xóa loại giày này?')" 
                href="index.php?controller=category&action=delete&id=<?= $c['id'] ?>">Xóa</a>
         </td>
     </tr>
